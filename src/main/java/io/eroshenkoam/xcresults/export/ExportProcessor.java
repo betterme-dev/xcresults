@@ -63,6 +63,9 @@ public class ExportProcessor {
 
     private static final String TEST_REF = "testsRef";
 
+    // Asked once: xcodebuild takes several times longer to answer than one xcresulttool call
+    private final boolean legacyMode = isLegacyMode();
+
     private final ObjectMapper mapper = new ObjectMapper()
             .disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);
 
@@ -246,7 +249,7 @@ public class ExportProcessor {
         builder.command(command);
         builder.command().add(0, "xcrun");
         builder.command().add(1, "xcresulttool");
-        if (isLegacyMode()) {
+        if (legacyMode) {
             builder.command().add("--legacy");
         }
         return builder;
